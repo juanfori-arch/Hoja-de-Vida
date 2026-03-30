@@ -39,16 +39,19 @@ public class MenuPrincipal extends JFrame {
         btnIngreso.setBounds(90, 105, 300, 40);
         btnIngreso.setFont(new Font("Arial", Font.PLAIN, 14));
         btnIngreso.setIcon(new ImageIcon(getClass().getResource("/imagenes/docente.png")));
+        btnIngreso.addActionListener((e) -> evento_ingreso());
         add(btnIngreso);
 
         btnListado.setBounds(90, 160, 300, 40);
         btnListado.setFont(new Font("Arial", Font.PLAIN, 14));
         btnListado.setIcon(new ImageIcon(getClass().getResource("/imagenes/listado.png")));
+        btnListado.addActionListener((e) -> evento_listado());
         add(btnListado);
 
         btnEstadisticas.setBounds(90, 215, 300, 40);
         btnEstadisticas.setFont(new Font("Arial", Font.PLAIN, 14));
         btnEstadisticas.setIcon(new ImageIcon(getClass().getResource("/imagenes/estadisticas.png")));
+        btnEstadisticas.addActionListener((e) -> evento_estadisticas());
         add(btnEstadisticas);
 
         btnProgramadores.setBounds(90, 270, 300, 40);
@@ -58,8 +61,8 @@ public class MenuPrincipal extends JFrame {
         add(btnProgramadores);
     }
 
-    private void evento_programadores() {
-        setVisible(false);
-        new Programadores(this);
-    }
+    private void evento_ingreso()      { setVisible(false); new IngresoDatos(this); }
+    private void evento_listado()      { setVisible(false); new ListadoGeneral(this); }
+    private void evento_estadisticas() { setVisible(false); new Estadisticas(this); }
+    private void evento_programadores(){ setVisible(false); new Programadores(this); }
 }
